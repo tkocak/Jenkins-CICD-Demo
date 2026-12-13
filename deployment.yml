@@ -7,13 +7,13 @@ metadata:
   namespace: devops-egitim
 
 spec:
-  replicas: 3 # 3 uygulama Pod'u
+  replicas: 3
 
   strategy:
     type: RollingUpdate
     rollingUpdate:
-      maxSurge: 1 # 1 ek Pod oluştur
-      maxUnavailable: 0 # Hazır kapasiteyi koru
+      maxSurge: 1
+      maxUnavailable: 0
 
   selector:
     matchLabels:
@@ -27,9 +27,14 @@ spec:
     spec:
       containers:
         - name: jenkins-demo-app
-          image: IMAGE_PLACEHOLDER # Jenkins değiştirecek
+          image: IMAGE_PLACEHOLDER
+
           ports:
             - containerPort: 3000
+
+          env:
+            - name: APP_VERSION
+              value: V2
 
           readinessProbe:
             httpGet:
