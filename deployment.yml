@@ -38,7 +38,7 @@ spec:
 
           readinessProbe:
             httpGet:
-              path: /health
+              path: /not-ready
               port: 3000
             periodSeconds: 5
 
